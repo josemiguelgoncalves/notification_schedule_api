@@ -1,4 +1,4 @@
-package com.josegoncalves.notification_scheduler_api.controller.dto;
+package com.josegoncalves.notification_scheduler_api.controller;
 
 
 import com.josegoncalves.notification_scheduler_api.business.SchedulerService;
@@ -6,10 +6,7 @@ import com.josegoncalves.notification_scheduler_api.controller.dto.in.SchedulerR
 import com.josegoncalves.notification_scheduler_api.controller.dto.out.SchedulerRecordOut;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -21,5 +18,10 @@ public class SchedulerController {
     @PostMapping
     public ResponseEntity<SchedulerRecordOut> saveSchedule(@RequestBody SchedulerRecord schedule){
         return ResponseEntity.ok(schedulerService.saveSchedule(schedule));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<SchedulerRecordOut> getSchedulesById(@PathVariable("id") Long id){
+        return ResponseEntity.ok(schedulerService.getSchedulesById(id));
     }
 }
