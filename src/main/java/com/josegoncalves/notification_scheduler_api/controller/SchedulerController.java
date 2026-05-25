@@ -24,4 +24,10 @@ public class SchedulerController {
     public ResponseEntity<SchedulerRecordOut> getSchedulesById(@PathVariable("id") Long id){
         return ResponseEntity.ok(schedulerService.getSchedulesById(id));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> cancelSchedule(@PathVariable("id") Long id){
+        schedulerService.cancelSchedule(id);
+        return ResponseEntity.accepted().build();
+    }
 }
